@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ PAARTH'S EPIC WORLD ⚡</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'Baloo 2',cursive}
+.scene{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center}
+.scene.active{display:flex}
+.scene.fin{animation:sceneIn .45s cubic-bezier(.23,1,.32,1) both}
+@keyframes sceneIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+#fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.back-btn{position:absolute;top:1rem;left:1rem;z-index:100;font-family:'Fredoka One',cursive;font-size:1rem;background:rgba(255,255,255,.15);color:white;border:2px solid rgba(255,255,255,.4);border-radius:50px;padding:.45rem 1.2rem;cursor:pointer;backdrop-filter:blur(10px);transition:all .2s}
+.back-btn:hover{background:rgba(255,255,255,.28);transform:scale(1.06)}
+.wt{font-family:'Fredoka One',cursive;font-size:clamp(1.6rem,5vw,2.8rem);color:white;text-shadow:0 0 30px rgba(255,255,255,.3);text-align:center;position:relative;z-index:10}
+.ws{color:rgba(255,255,255,.7);font-size:.93rem;text-align:center;position:relative;z-index:10;margin-top:.3rem}
+
+/* INTRO */
+#s-intro{background:#04050f;z-index:1}
+#star-cv{position:absolute;inset:0;width:100%;height:100%}
+.ii{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.8rem;text-align:center;padding:1rem}
+.iey{font-family:'Fredoka One',cursive;font-size:clamp(.9rem,2.5vw,1.3rem);color:rgba(160,210,255,.75);letter-spacing:6px;text-transform:uppercase;animation:pulse 2.5s ease infinite}
+#nm{font-family:'Fredoka One',cursive;font-size:clamp(4rem,20vw,9.5rem);background:none;border:none;cursor:pointer;background:linear-gradient(90deg,#ff6b35,#ff6b9d,#c084fc,#38bdf8,#facc15,#ff6b35);background-size:400% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:ng 3s linear infinite,nglow 2s ease infinite;line-height:1;transition:transform .15s;filter:drop-shadow(0 0 25px rgba(192,132,252,.5))}
+#nm:hover{transform:scale(1.06) rotate(-1deg)}
+#nm:active{transform:scale(.95)}
+@keyframes ng{0%{background-position:0% 50%}100%{background-position:400% 50%}}
+@keyframes nglow{0%,100%{filter:drop-shadow(0 0 20px rgba(192,132,252,.55)) drop-shadow(0 0 50px rgba(56,189,248,.2))}50%{filter:drop-shadow(0 0 45px rgba(255,107,157,.8)) drop-shadow(0 0 80px rgba(56,189,248,.4))}}
+.ih{font-family:'Fredoka One',cursive;font-size:clamp(.95rem,2.5vw,1.4rem);color:rgba(255,255,255,.55);animation:ab 1.1s ease infinite}
+@keyframes ab{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.iem{display:flex;gap:.9rem;font-size:2rem;animation:fup .8s 1.2s ease both}
+.iem span{animation:wob 2.5s ease infinite}
+.iem span:nth-child(2){animation-delay:.25s}.iem span:nth-child(3){animation-delay:.5s}.iem span:nth-child(4){animation-delay:.75s}.iem span:nth-child(5){animation-delay:1s}
+@keyframes fup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* HUB */
+#s-hub{background:radial-gradient(ellipse at 30% 20%,#2e1065 0%,#0f172a 50%,#042f2e 100%);overflow-y:auto;padding:1.5rem 1rem;gap:1rem}
+.ht{font-family:'Fredoka One',cursive;font-size:clamp(1.5rem,5vw,2.8rem);color:white;text-align:center;text-shadow:0 0 30px rgba(250,204,21,.4)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1rem;max-width:900px;width:100%}
+.por{font-family:'Fredoka One',cursive;border:none;border-radius:22px;padding:1.6rem 1rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.5rem;transition:transform .22s,box-shadow .22s;position:relative;overflow:hidden}
+.por:hover{transform:translateY(-8px) scale(1.05)}.por:active{transform:scale(.96)}
+.pi{font-size:3.2rem;display:block;animation:wob 2.8s ease infinite}
+.por:nth-child(1) .pi{animation-delay:0s}.por:nth-child(2) .pi{animation-delay:.4s}.por:nth-child(3) .pi{animation-delay:.8s}.por:nth-child(4) .pi{animation-delay:1.2s}.por:nth-child(5) .pi{animation-delay:1.6s}
+.pn{font-size:1rem;color:white;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pb{background:linear-gradient(135deg,#1e3a8a,#2563eb,#38bdf8);box-shadow:0 8px 28px rgba(37,99,235,.45)}.pb:hover{box-shadow:0 14px 40px rgba(56,189,248,.6)}
+.pa{background:linear-gradient(135deg,#6d28d9,#ec4899,#f97316);box-shadow:0 8px 28px rgba(236,72,153,.45)}.pa:hover{box-shadow:0 14px 40px rgba(236,72,153,.65)}
+.pj{background:linear-gradient(135deg,#92400e,#d97706,#fbbf24);box-shadow:0 8px 28px rgba(251,191,36,.4)}.pj:hover{box-shadow:0 14px 40px rgba(251,191,36,.65)}
+.pk{background:linear-gradient(135deg,#9d174d,#ec4899,#fda4af);box-shadow:0 8px 28px rgba(236,72,153,.4)}.pk:hover{box-shadow:0 14px 40px rgba(253,164,175,.6)}
+.pc{background:linear-gradient(135deg,#4c1d95,#7c3aed,#dc2626,#f97316);box-shadow:0 8px 28px rgba(124,58,237,.5);animation:cp 1.2s ease infinite}
+@keyframes cp{0%,100%{box-shadow:0 8px 28px rgba(124,58,237,.5)}33%{box-shadow:0 8px 28px rgba(220,38,38,.5)}66%{box-shadow:0 8px 28px rgba(249,115,22,.5)}}
+.pc:hover{transform:translateY(-8px) scale(1.05) rotate(2deg)}
+.hsb{font-family:'Fredoka One',cursive;font-size:1.1rem;color:rgba(255,255,255,.6);text-align:center}
+
+/* BOOKS */
+#s-books{background:linear-gradient(160deg,#0c1445,#1e3a8a,#1d4ed8);overflow:hidden}
+#ba{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fb{position:absolute;font-size:2.8rem;cursor:pointer;user-select:none;animation:bd linear forwards;pointer-events:all;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4));transition:transform .15s}
+.fb:hover{transform:scale(1.4) rotate(15deg)!important;filter:drop-shadow(0 0 20px rgba(250,204,21,.8))}
+@keyframes bd{0%{opacity:0;transform:translateY(-60px) rotate(var(--r0))}8%{opacity:1}92%{opacity:1}100%{opacity:0;transform:translateY(115vh) rotate(var(--r1))}}
+#bsc{position:absolute;top:4.5rem;right:1rem;z-index:20;font-family:'Fredoka One',cursive;color:white;font-size:1.1rem;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border-radius:50px;padding:.4rem 1rem}
+.ov{position:fixed;inset:0;background:rgba(0,0,30,.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:600}
+.ov.on{display:flex}
+.pc2{background:white;border-radius:26px;padding:2.2rem 2.5rem;max-width:380px;width:90%;text-align:center;animation:pi2 .5s cubic-bezier(.175,.885,.32,1.5);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+@keyframes pi2{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.poc{font-size:4.5rem;display:block;margin-bottom:.6rem}
+.pc2 h2{font-family:'Fredoka One',cursive;font-size:1.9rem;color:#1e3a8a;margin-bottom:.4rem}
+.pc2 p{color:#555;line-height:1.65;font-size:1rem}
+.pcb{margin-top:1.4rem;font-family:'Fredoka One',cursive;font-size:1.1rem;background:linear-gradient(135deg,#1e3a8a,#38bdf8);color:white;border:none;border-radius:50px;padding:.6rem 2rem;cursor:pointer;transition:transform .2s;display:inline-block}
+.pcb:hover{transform:scale(1.06)}
+
+/* ART */
+#s-art{background:#0a0015;gap:0;justify-content:flex-start;padding-top:3.5rem}
+#pcv{cursor:crosshair;border-radius:10px;box-shadow:0 0 50px rgba(168,85,247,.25);touch-action:none}
+.atb{display:flex;gap:.55rem;align-items:center;padding:.7rem;background:rgba(255,255,255,.06);border-radius:0 0 12px 12px;flex-wrap:wrap;justify-content:center;max-width:800px;width:100%}
+.cd{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);cursor:pointer;transition:transform .2s,border-color .2s;flex-shrink:0}
+.cd.on,.cd:hover{transform:scale(1.35);border-color:white}
+.ab{font-family:'Fredoka One',cursive;font-size:.82rem;border:none;border-radius:50px;padding:.38rem .9rem;cursor:pointer;transition:transform .2s;white-space:nowrap;color:white}
+.ab:hover{transform:scale(1.07)}
+
+/* JOKES */
+#s-jokes{background:linear-gradient(160deg,#3b0700,#7c2d12,#c2410c)}
+.jw{background:rgba(255,255,255,.1);backdrop-filter:blur(18px);border:2px solid rgba(255,200,0,.3);border-radius:28px;padding:2rem;max-width:490px;width:92%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.jd{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem}
+.js{font-family:'Fredoka One',cursive;font-size:clamp(1rem,3vw,1.45rem);color:white;text-shadow:0 2px 10px rgba(0,0,0,.25);animation:fup .45s ease}
+.jp{font-family:'Fredoka One',cursive;font-size:clamp(1.1rem,3.5vw,1.75rem);color:#fbbf24;text-shadow:0 0 20px rgba(251,191,36,.55);animation:pi2 .5s cubic-bezier(.175,.885,.32,1.5);display:none}
+.jp.on{display:block}
+.jc{font-size:.88rem;color:rgba(255,255,255,.45);margin-top:.25rem}
+.jbs{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:1.4rem}
+.jb{font-family:'Fredoka One',cursive;font-size:1.05rem;border:none;border-radius:50px;padding:.65rem 1.7rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.jb:hover{transform:scale(1.08)}.jb:active{transform:scale(.95)}
+.jm{background:linear-gradient(135deg,#fbbf24,#d97706);color:#3b0700;box-shadow:0 4px 20px rgba(251,191,36,.4)}.jm:hover{box-shadow:0 8px 30px rgba(251,191,36,.65)}
+.jpu{background:linear-gradient(135deg,#ec4899,#be185d);color:white;display:none}
+.jpu.on{display:block}
+.lw{margin-top:1.4rem}.ll{font-family:'Fredoka One',cursive;color:white;font-size:.88rem;margin-bottom:.4rem}
+.lt{background:rgba(0,0,0,.3);border-radius:50px;height:14px;overflow:hidden}
+.lf{height:100%;border-radius:50px;background:linear-gradient(90deg,#fbbf24,#f97316,#ec4899);width:0%;transition:width .5s ease}
+
+/* GARDEN */
+#s-kind{background:linear-gradient(160deg,#052e16,#14532d,#15803d);overflow:hidden}
+#gcv{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.kui{position:relative;z-index:10;text-align:center;pointer-events:none;margin-top:1rem}
+.kc{font-family:'Fredoka One',cursive;color:white;font-size:1rem;background:rgba(0,0,0,.3);backdrop-filter:blur(10px);border-radius:50px;padding:.4rem 1.2rem;margin-top:.5rem;display:inline-block}
+.gw{position:fixed;inset:0;background:rgba(0,20,5,.88);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;z-index:500;text-align:center;padding:2rem}
+.gw.on{display:flex}
+.gwt{font-family:'Fredoka One',cursive;font-size:clamp(2rem,6vw,3.8rem);color:#4ade80;animation:pi2 .5s cubic-bezier(.175,.885,.32,1.5);text-shadow:0 0 40px rgba(74,222,128,.5)}
+.gws{font-family:'Fredoka One',cursive;font-size:1.4rem;color:white}
+.gwb{font-family:'Fredoka One',cursive;font-size:1.15rem;background:linear-gradient(135deg,#22c55e,#15803d);color:white;border:none;border-radius:50px;padding:.75rem 2rem;cursor:pointer;transition:transform .2s;margin-top:.5rem}
+.gwb:hover{transform:scale(1.06)}
+
+/* CRAZY */
+#s-crazy{background:radial-gradient(ellipse at center,#1a0030,#050010);overflow:hidden}
+.ci{display:flex;flex-direction:column;align-items:center;gap:1.2rem;position:relative;z-index:10;padding:1rem}
+.ch{font-family:'Fredoka One',cursive;font-size:clamp(1.8rem,6vw,3.5rem);animation:cha .4s ease infinite}
+@keyframes cha{0%{color:#ff6b35;transform:rotate(-3deg) scale(1)}25%{color:#ff6b9d;transform:rotate(3deg) scale(1.06)}50%{color:#c084fc;transform:rotate(-2deg) scale(1)}75%{color:#38bdf8;transform:rotate(4deg) scale(1.04)}100%{color:#ff6b35;transform:rotate(-3deg) scale(1)}}
+.cmb{font-family:'Fredoka One',cursive;font-size:clamp(1.4rem,5vw,2.3rem);background:linear-gradient(90deg,#ff6b35,#ff6b9d,#c084fc,#38bdf8,#ff6b35);background-size:400% 100%;animation:ng 1s linear infinite;color:white;border:none;border-radius:22px;padding:1.1rem 2.8rem;cursor:pointer;box-shadow:0 0 50px rgba(192,132,252,.5);transition:transform .15s}
+.cmb:hover{transform:scale(1.09)}.cmb:active{transform:scale(.93)}
+.cr{display:flex;gap:.65rem;flex-wrap:wrap;justify-content:center;max-width:580px}
+.cb{font-family:'Fredoka One',cursive;font-size:.95rem;border:none;border-radius:50px;padding:.55rem 1.15rem;cursor:pointer;color:white;transition:transform .2s}
+.cb:hover{transform:scale(1.12) rotate(-4deg)}.cb:active{transform:scale(.9)}
+.cb1{background:linear-gradient(135deg,#dc2626,#991b1b)}.cb2{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+.cb3{background:linear-gradient(135deg,#16a34a,#166534)}.cb4{background:linear-gradient(135deg,#d97706,#b45309)}
+.cb5{background:linear-gradient(135deg,#7c3aed,#5b21b6)}.cb6{background:linear-gradient(135deg,#0891b2,#0e7490)}
+.cb7{background:linear-gradient(135deg,#be185d,#9d174d)}.cb8{background:linear-gradient(135deg,#b45309,#92400e)}
+.cc{font-family:'Fredoka One',cursive;font-size:1.2rem;color:rgba(255,255,255,.6)}
+
+/* CRAZY ELEMENTS */
+.ball{position:fixed;font-size:2.2rem;pointer-events:none;z-index:300;animation:bm linear infinite}
+@keyframes bm{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--bx),var(--by)) rotate(90deg)}50%{transform:translate(calc(var(--bx)*-1),calc(var(--by)*2)) rotate(180deg)}75%{transform:translate(calc(var(--bx)*2),calc(var(--by)*-1)) rotate(270deg)}100%{transform:translate(0,0) rotate(360deg)}}
+.dsc{position:fixed;inset:0;pointer-events:none;z-index:80;animation:dsc .2s ease infinite}
+@keyframes dsc{0%{background:rgba(255,0,0,.08)}20%{background:rgba(0,255,0,.08)}40%{background:rgba(0,0,255,.08)}60%{background:rgba(255,255,0,.08)}80%{background:rgba(255,0,255,.08)}100%{background:rgba(0,255,255,.08)}}
+.fly{position:fixed;font-size:2.4rem;pointer-events:none;z-index:400;animation:fa 1.4s ease forwards}
+@keyframes fa{0%{transform:translateY(0) rotate(0) scale(1);opacity:1}100%{transform:translateY(-420px) rotate(720deg) scale(.4);opacity:0}}
+.rw{position:fixed;font-family:'Fredoka One',cursive;pointer-events:none;z-index:400;animation:rwa 1.8s ease forwards}
+@keyframes rwa{0%{opacity:1;transform:translateY(0) scale(1)}50%{opacity:1;transform:translateY(-80px) scale(1.2)}100%{opacity:0;transform:translateY(-200px) scale(.6)}}
+@keyframes shk{0%,100%{transform:translate(0)}10%{transform:translate(-9px,7px)}20%{transform:translate(9px,-5px)}30%{transform:translate(-7px,9px)}40%{transform:translate(11px,-7px)}50%{transform:translate(-9px,5px)}60%{transform:translate(7px,9px)}70%{transform:translate(-11px,-5px)}80%{transform:translate(9px,7px)}90%{transform:translate(-5px,-9px)}}
+body.shaking{animation:shk .5s ease}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes wob{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}70%{transform:rotate(8deg)}}
+</style>
+</head>
+<body>
+<canvas id="fx-canvas"></canvas>
+
+<!-- INTRO -->
+<div id="s-intro" class="scene active">
+  <canvas id="star-cv"></canvas>
+  <div class="ii">
+    <p class="iey">⚡ Welcome to the world of ⚡</p>
+    <button id="nm" onclick="enterWorld(event)">PAARTH</button>
+    <p class="ih">👇 Tap your name to begin! 👇</p>
+    <div class="iem"><span>📚</span><span>🎨</span><span>😂</span><span>🌸</span><span>🤪</span></div>
+  </div>
+</div>
+
+<!-- HUB -->
+<div id="s-hub" class="scene">
+  <h1 class="ht">🌍 Pick Your Adventure, Paarth!</h1>
+  <div class="pg">
+    <button class="por pb" onclick="goTo('books',event)"><span class="pi">📚</span><span class="pn">Book Kingdom</span></button>
+    <button class="por pa" onclick="goTo('art',event)"><span class="pi">🎨</span><span class="pn">Art Studio</span></button>
+    <button class="por pj" onclick="goTo('jokes',event)"><span class="pi">😂</span><span class="pn">Laugh Factory</span></button>
+    <button class="por pk" onclick="goTo('kind',event)"><span class="pi">🌸</span><span class="pn">Kind Garden</span></button>
+    <button class="por pc" onclick="goTo('crazy',event)"><span class="pi">🤪</span><span class="pn">CRAZY ZONE!</span></button>
+  </div>
+  <p class="hsb">You are AMAZING, Paarth! ✨</p>
+</div>
+
+<!-- BOOK KINGDOM -->
+<div id="s-books" class="scene">
+  <button class="back-btn" onclick="leaveBooks()">← Hub</button>
+  <div id="ba"></div>
+  <div style="position:relative;z-index:10;text-align:center;pointer-events:none;margin-top:3.5rem">
+    <h2 class="wt">📚 Book Kingdom</h2>
+    <p class="ws">Catch the falling books — each one hides a Paarth superpower!</p>
+  </div>
+  <div id="bsc">📖 0 caught</div>
+  <div class="ov" id="bov">
+    <div class="pc2">
+      <span class="poc" id="bic">📖</span>
+      <h2 id="bti">Wow!</h2>
+      <p id="btx">You found a secret!</p>
+      <button class="pcb" onclick="closeBov()">Keep exploring! ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- ART STUDIO -->
+<div id="s-art" class="scene">
+  <button class="back-btn" onclick="goHub()">← Hub</button>
+  <canvas id="pcv"></canvas>
+  <div class="atb">
+    <div class="cd on" style="background:#ff6b35" data-c="#ff6b35" onclick="pickCol(this)"></div>
+    <div class="cd" style="background:#ff6b9d" data-c="#ff6b9d" onclick="pickCol(this)"></div>
+    <div class="cd" style="background:#c084fc" data-c="#c084fc" onclick="pickCol(this)"></div>
+    <div class="cd" style="background:#38bdf8" data-c="#38bdf8" onclick="pickCol(this)"></div>
+    <div class="cd" style="background:#fbbf24" data-c="#fbbf24" onclick="pickCol(this)"></div>
+    <div class="cd" style="background:#4ade80" data-c="#4ade80" onclick="pickCol(this)"></div>
+    <div class="cd" style="background:#f97316" data-c="#f97316" onclick="pickCol(this)"></div>
+    <div class="cd" style="background:#fff" data-c="#ffffff" onclick="pickCol(this)"></div>
+    <button class="ab" style="background:linear-gradient(135deg,#ff6b35,#c084fc,#38bdf8)" onclick="toggleRainbow()">🌈 Rainbow</button>
+    <button class="ab" style="background:linear-gradient(135deg,#fbbf24,#d97706)" onclick="doStars()">⭐ Stars</button>
+    <button class="ab" style="background:linear-gradient(135deg,#ec4899,#9d174d)" onclick="doHearts()">💛 Hearts</button>
+    <button class="ab" style="background:linear-gradient(135deg,#22c55e,#15803d)" onclick="doSplat()">💥 Splat!</button>
+    <button class="ab" style="background:linear-gradient(135deg,#334155,#0f172a)" onclick="clearPaint()">🗑️ Clear</button>
+  </div>
+</div>
+
+<!-- LAUGH FACTORY -->
+<div id="s-jokes" class="scene">
+  <button class="back-btn" onclick="goHub()">← Hub</button>
+  <h2 class="wt" style="margin-bottom:.8rem">😂 Laugh Factory</h2>
+  <div class="jw">
+    <div class="jd">
+      <p class="js" id="jst">Hit the button for a joke!</p>
+      <p class="jp" id="jpn"></p>
+      <p class="jc" id="jcn">Jokes told: 0</p>
+    </div>
+    <div class="jbs">
+      <button class="jb jm" id="jmb" onclick="tellJoke()">🎤 Tell me a joke!</button>
+      <button class="jb jpu" id="jpb" onclick="revealPunch()">🥁 PUNCHLINE!</button>
+    </div>
+    <div class="lw">
+      <p class="ll">😂 Laugh-O-Meter</p>
+      <div class="lt"><div class="lf" id="lf"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- KIND GARDEN -->
+<div id="s-kind" class="scene">
+  <button class="back-btn" onclick="goHub()">← Hub</button>
+  <canvas id="gcv"></canvas>
+  <div class="kui">
+    <h2 class="wt">💛 Kind Garden</h2>
+    <p class="ws">Click anywhere to grow flowers! Plant 10 for a big surprise! 🌺</p>
+    <div class="kc" id="kct">🌸 0 / 10 flowers</div>
+  </div>
+  <div class="gw" id="gwin">
+    <div class="gwt">🌺 BEAUTIFUL! 🌺</div>
+    <div class="gws">Your garden is as beautiful<br>as your kind heart, Paarth! 💛</div>
+    <button class="gwb" onclick="resetGarden()">🌱 Grow a new garden!</button>
+  </div>
+</div>
+
+<!-- CRAZY ZONE -->
+<div id="s-crazy" class="scene">
+  <button class="back-btn" onclick="leaveCrazy()">← Hub</button>
+  <div class="ci">
+    <h2 class="ch">🤪 PAARTH'S CRAZY ZONE! 🤪</h2>
+    <button class="cmb" onclick="megaChaos(event)">💥 UNLEASH THE CHAOS!! 💥</button>
+    <div class="cr">
+      <button class="cb cb1" onclick="doShake()">🌋 SHAKE!</button>
+      <button class="cb cb2" onclick="doBalls()">🎱 BOUNCY BALLS!</button>
+      <button class="cb cb3" onclick="doEmojis(event)">🎉 EMOJI STORM!</button>
+      <button class="cb cb4" onclick="doDisco()">🪩 DISCO TIME!</button>
+      <button class="cb cb5" onclick="doGiant(event)">🔮 GO GIANT!</button>
+      <button class="cb cb6" onclick="doRainbowWords(event)">🌈 RAINBOW WORDS!</button>
+      <button class="cb cb7" onclick="doHeartBlast(event)">💖 HEART BLAST!</button>
+      <button class="cb cb8" onclick="doFlip()">🙃 FLIP IT!</button>
+    </div>
+    <p class="cc">💥 Chaos level: <span id="cc2">0</span></p>
+  </div>
+</div>
+
+<script>
+// ── SOUND ──
+let AC=null;
+function getAC(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,t,v,d){try{const ac=getAC(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+(d||.25));o.start();o.stop(ac.currentTime+(d||.25))}catch(e){}}
+const chime=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,'sine',.13,.3),i*80));
+const pop=()=>tone(380,'triangle',.28,.09);
+const whoosh=()=>{try{const ac=getAC(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.setValueAtTime(700,ac.currentTime);o.frequency.exponentialRampToValueAtTime(80,ac.currentTime+.35);g.gain.setValueAtTime(.22,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.start();o.stop(ac.currentTime+.35)}catch(e){}};
+const magic=()=>[800,1000,1300,1600].forEach((f,i)=>setTimeout(()=>tone(f,'sine',.1,.2),i*45));
+const crazy_snd=()=>[200,600,100,800,300,500].forEach((f,i)=>setTimeout(()=>tone(f,'square',.08,.1),i*35));
+const laugh=()=>[280,350,310,380,260,320].forEach((f,i)=>setTimeout(()=>tone(f,'sawtooth',.12,.12),i*55));
+
+// ── PARTICLES ──
+const FX=document.getElementById('fx-canvas'),FXC=FX.getContext('2d');
+let FXP=[];
+function rsfx(){FX.width=innerWidth;FX.height=innerHeight}
+rsfx();window.addEventListener('resize',rsfx);
+const PAL=['#ff6b35','#ff6b9d','#c084fc','#38bdf8','#fbbf24','#4ade80','#f97316','#ffffff'];
+function burst(x,y,n,cols,spd){
+  cols=cols||PAL;spd=spd||9;
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=spd*(.3+Math.random());
+  FXP.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:3+Math.random()*7,col:cols[~~(Math.random()*cols.length)],life:1,dec:.018+Math.random()*.025,star:Math.random()<.25})}
+}
+function dsfx(c,x,y,r,col){c.save();c.fillStyle=col;c.beginPath();for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2,b=a+Math.PI/5;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.lineTo(x+Math.cos(b)*r*.4,y+Math.sin(b)*r*.4)}c.closePath();c.fill();c.restore()}
+(function tfx(){FXC.clearRect(0,0,FX.width,FX.height);FXP=FXP.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.life-=p.dec;p.r*=.97;if(p.life<=0||p.r<.4)return false;FXC.globalAlpha=p.life;if(p.star)dsfx(FXC,p.x,p.y,p.r,p.col);else{FXC.fillStyle=p.col;FXC.beginPath();FXC.arc(p.x,p.y,p.r,0,Math.PI*2);FXC.fill()}FXC.globalAlpha=1;return true});requestAnimationFrame(tfx)})();
+
+// ── STAR FIELD ──
+const SCV=document.getElementById('star-cv'),SC=SCV.getContext('2d');
+let stars=[],shoots=[];
+function initS(){SCV.width=innerWidth;SCV.height=innerHeight;stars=[];for(let i=0;i<220;i++)stars.push({x:Math.random()*SCV.width,y:Math.random()*SCV.height,r:.4+Math.random()*2.2,spd:.08+Math.random()*.4,ph:Math.random()*Math.PI*2,col:`hsl(${210+Math.random()*150},80%,${60+Math.random()*30}%)`})}
+initS();window.addEventListener('resize',initS);
+setInterval(()=>{if(document.getElementById('s-intro').classList.contains('active')&&Math.random()<.35)shoots.push({x:Math.random()*SCV.width,y:Math.random()*SCV.height*.4,vx:9+Math.random()*7,vy:3+Math.random()*4,life:1})},1400);
+(function ts(){SC.clearRect(0,0,SCV.width,SCV.height);stars.forEach(s=>{s.ph+=.018;s.y+=s.spd;if(s.y>SCV.height){s.y=0;s.x=Math.random()*SCV.width}SC.globalAlpha=.35+.6*Math.abs(Math.sin(s.ph));SC.fillStyle=s.col;SC.beginPath();SC.arc(s.x,s.y,s.r,0,Math.PI*2);SC.fill()});shoots=shoots.filter(s=>{s.x+=s.vx;s.y+=s.vy;s.life-=.028;if(s.life<=0)return false;const gr=SC.createLinearGradient(s.x-s.vx*7,s.y-s.vy*7,s.x,s.y);gr.addColorStop(0,'transparent');gr.addColorStop(1,`rgba(255,255,255,${s.life})`);SC.globalAlpha=s.life;SC.strokeStyle=gr;SC.lineWidth=1.8;SC.beginPath();SC.moveTo(s.x-s.vx*7,s.y-s.vy*7);SC.lineTo(s.x,s.y);SC.stroke();return true});SC.globalAlpha=1;requestAnimationFrame(ts)})();
+
+// ── SCENES ──
+function show(id){document.querySelectorAll('.scene').forEach(s=>{s.classList.remove('active');s.style.display='none'});const el=document.getElementById('s-'+id);el.style.display='flex';el.classList.add('active','fin');el.addEventListener('animationend',()=>el.classList.remove('fin'),{once:true})}
+function goHub(){whoosh();show('hub')}
+function goTo(w,e){if(e){const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,45,PAL,11)}whoosh();setTimeout(()=>{show(w);if(INI[w])INI[w]()},160)}
+function enterWorld(e){chime();burst(e.clientX,e.clientY,90,PAL,13);for(let i=0;i<5;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,22,PAL,9),i*110+200);setTimeout(()=>show('hub'),750)}
+
+// ── BOOK KINGDOM ──
+const BM=[
+  {i:'🦁',t:'Wild About Animals!',m:"Paarth has read SO many books about animals! Lions, sharks, dinosaurs — he could teach a whole class about them!"},
+  {i:'🚀',t:'Space Explorer!',m:"Paarth loves books about rockets, planets, and the stars. Maybe one day he'll zoom all the way to the moon! 🌙"},
+  {i:'🧙',t:'Magic Lover!',m:"Wizards, dragons, and enchanted lands — Paarth's imagination goes to the most magical places when he reads!"},
+  {i:'🦸',t:'Super Hero Fan!',m:"Brave heroes who save the day — Paarth loves them all. But honestly, HE is the real superhero of this story! 💪"},
+  {i:'🌊',t:'Ocean Dreamer!',m:"Giant waves, deep sea creatures, and ocean adventures — Paarth can't get enough of underwater worlds!"},
+  {i:'🎭',t:'Story Star!',m:"Paarth doesn't just read stories — he BECOMES them! He acts them out with all the voices and big expressions!"},
+  {i:'🔬',t:'Junior Scientist!',m:"How do volcanoes erupt? Why is the sky blue? Paarth reads to find out EVERYTHING about how the world works!"},
+  {i:'⭐',t:'Champion Reader!',m:"Paarth is one of the best young readers there is. His love of books will take him absolutely anywhere in life!"},
+];
+let bC=0,bInt=null,bU=[];
+const BE=['📚','📖','📕','📗','📘','📙','📒','📓'];
+function spawnB(){
+  const a=document.getElementById('ba'),b=document.createElement('div');b.className='fb';
+  b.textContent=BE[~~(Math.random()*BE.length)];b.style.left=(4+Math.random()*88)+'vw';
+  b.style.setProperty('--r0',(Math.random()-.5)*25+'deg');b.style.setProperty('--r1',(Math.random()-.5)*50+'deg');
+  const d=5+Math.random()*5;b.style.animationDuration=d+'s';
+  b.addEventListener('click',ev=>{ev.stopPropagation();catchB(b,ev)});
+  a.appendChild(b);setTimeout(()=>{if(b.parentNode)b.remove()},d*1000+200);
+}
+function catchB(el,ev){
+  magic();burst(ev.clientX,ev.clientY,35,['#fbbf24','#38bdf8','#fff','#ff6b9d'],9);el.remove();bC++;
+  document.getElementById('bsc').textContent=`📖 ${bC} caught`;
+  if(bU.length>=BM.length)bU=[];let idx;do{idx=~~(Math.random()*BM.length)}while(bU.includes(idx));bU.push(idx);
+  const m=BM[idx];document.getElementById('bic').textContent=m.i;document.getElementById('bti').textContent=m.t;document.getElementById('btx').textContent=m.m;
+  document.getElementById('bov').classList.add('on');
+}
+function closeBov(){document.getElementById('bov').classList.remove('on');pop()}
+function leaveBooks(){if(bInt){clearInterval(bInt);bInt=null}goHub()}
+
+// ── ART STUDIO ──
+let pCV,pCT,painting=false,pCol='#ff6b35',rainbow=false,hue=0;
+function initArt(){
+  pCV=document.getElementById('pcv');
+  const mw=Math.min(innerWidth,800),mh=innerHeight-180;pCV.width=mw;pCV.height=Math.min(mh,520);
+  pCT=pCV.getContext('2d');pCT.fillStyle='#0a0015';pCT.fillRect(0,0,pCV.width,pCV.height);pCT.lineWidth=9;pCT.lineCap='round';pCT.lineJoin='round';
+  function gp(e){const r=pCV.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top}}
+  function st(e){e.preventDefault();painting=true;const p=gp(e);pCT.beginPath();pCT.moveTo(p.x,p.y);pop()}
+  function mv(e){e.preventDefault();if(!painting)return;const p=gp(e);if(rainbow){hue=(hue+4)%360;pCT.strokeStyle=`hsl(${hue},100%,60%)`}else pCT.strokeStyle=pCol;pCT.lineWidth=9;pCT.lineTo(p.x,p.y);pCT.stroke();pCT.beginPath();pCT.moveTo(p.x,p.y);burst(p.x+pCV.getBoundingClientRect().left,p.y+pCV.getBoundingClientRect().top,2,[pCol,'#fff'],3)}
+  function sp(){painting=false;pCT.beginPath()}
+  pCV.addEventListener('mousedown',st);pCV.addEventListener('mousemove',mv);pCV.addEventListener('mouseup',sp);pCV.addEventListener('mouseleave',sp);pCV.addEventListener('touchstart',st,{passive:false});pCV.addEventListener('touchmove',mv,{passive:false});pCV.addEventListener('touchend',sp);
+}
+function pickCol(el){rainbow=false;pCol=el.dataset.c;document.querySelectorAll('.cd').forEach(d=>d.classList.remove('on'));el.classList.add('on');pop()}
+function toggleRainbow(){rainbow=!rainbow;chime()}
+function doStars(){if(!pCT)return;for(let i=0;i<5;i++){const x=50+Math.random()*(pCV.width-100),y=50+Math.random()*(pCV.height-100);pCT.save();pCT.fillStyle=`hsl(${Math.random()*360},100%,65%)`;pCT.beginPath();for(let j=0;j<5;j++){const a=j*Math.PI*2/5-Math.PI/2,b=a+Math.PI/5,r=25+Math.random()*20;pCT.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);pCT.lineTo(x+Math.cos(b)*r*.4,y+Math.sin(b)*r*.4)}pCT.closePath();pCT.fill();pCT.restore()}magic()}
+function doHearts(){if(!pCT)return;for(let i=0;i<7;i++){pCT.font=`${24+Math.random()*28}px serif`;pCT.fillText('💛',50+Math.random()*(pCV.width-100),50+Math.random()*(pCV.height-100))}magic()}
+function doSplat(){if(!pCT)return;for(let i=0;i<60;i++){pCT.fillStyle=PAL[~~(Math.random()*PAL.length)];pCT.globalAlpha=.4+Math.random()*.6;const x=Math.random()*pCV.width,y=Math.random()*pCV.height,r=2+Math.random()*12;pCT.beginPath();pCT.arc(x,y,r,0,Math.PI*2);pCT.fill()}pCT.globalAlpha=1;crazy_snd()}
+function clearPaint(){if(!pCT)return;pCT.fillStyle='#0a0015';pCT.fillRect(0,0,pCV.width,pCV.height);whoosh()}
+
+// ── JOKE FACTORY ──
+const JOKES=[
+  {s:"Why did the teddy bear say no to dessert?",p:"Because she was already STUFFED! 🐻"},
+  {s:"What do you call a sleeping dinosaur?",p:"A dino-SNORE! 🦕💤"},
+  {s:"Why can't Elsa have a balloon?",p:"Because she'll LET IT GO! 🎈❄️"},
+  {s:"What do you call a fish without eyes?",p:"A FSH! 🐟 (no eyes... no i's!)"},
+  {s:"Why did the scarecrow win an award?",p:"He was OUTSTANDING in his field! 🌾🏆"},
+  {s:"What do you get from a pampered cow?",p:"SPOILED milk! 🐄😂"},
+  {s:"Why do cows wear bells?",p:"Because their HORNS don't work! 🐄🔔"},
+  {s:"What did the ocean say to the beach?",p:"Nothing, it just WAVED! 🌊👋"},
+  {s:"Why did Paarth bring a ladder to school?",p:"Because he wanted to go to HIGH school! 🪜📚"},
+  {s:"What do you call a bear with no teeth?",p:"A GUMMY bear! 🐻🍬"},
+  {s:"What's a vampire's favorite fruit?",p:"A blood orange! Wait — a NECK-tarine! 🧛🍑"},
+  {s:"Why did the bicycle fall over?",p:"Because it was TWO-TIRED! 🚲😴"},
+];
+let jI=0,jT=0,jLv=0;
+function tellJoke(){pop();const j=JOKES[jI%JOKES.length];document.getElementById('jst').textContent=j.s;document.getElementById('jst').style.animation='none';void document.getElementById('jst').offsetWidth;document.getElementById('jst').style.animation='fup .45s ease';document.getElementById('jpn').classList.remove('on');document.getElementById('jpn').textContent='';document.getElementById('jmb').style.display='none';document.getElementById('jpb').classList.add('on')}
+function revealPunch(){laugh();const j=JOKES[jI%JOKES.length];document.getElementById('jpn').textContent=j.p;document.getElementById('jpn').classList.add('on');document.getElementById('jpb').classList.remove('on');document.getElementById('jmb').style.display='inline-block';document.getElementById('jmb').textContent='😂 Another one!';jI++;jT++;document.getElementById('jcn').textContent=`Jokes told: ${jT}`;jLv=Math.min(100,jLv+11);document.getElementById('lf').style.width=jLv+'%';const r=document.querySelector('.jw').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30,['#fbbf24','#ff6b35','#ff6b9d','#fff'],9)}
+
+// ── KIND GARDEN ──
+let gCV,gCT,gF=[],gN=0,gRAF=null;
+const FT=['🌸','🌺','🌻','🌹','🌷','🌼','🪷','💐'];
+function initGarden(){
+  gCV=document.getElementById('gcv');gCV.width=innerWidth;gCV.height=innerHeight;
+  gCT=gCV.getContext('2d');gF=[];gN=0;
+  document.getElementById('kct').textContent='🌸 0 / 10 flowers';
+  document.getElementById('gwin').classList.remove('on');
+  gCV.addEventListener('click',plantF);if(gRAF)cancelAnimationFrame(gRAF);tickG();
+}
+function drawGBG(){const gr=gCT.createLinearGradient(0,0,0,gCV.height);gr.addColorStop(0,'#0a2e0f');gr.addColorStop(.6,'#14532d');gr.addColorStop(1,'#052e16');gCT.fillStyle=gr;gCT.fillRect(0,0,gCV.width,gCV.height);const gg=gCT.createLinearGradient(0,gCV.height*.68,0,gCV.height);gg.addColorStop(0,'#15803d');gg.addColorStop(1,'#052e16');gCT.fillStyle=gg;gCT.fillRect(0,gCV.height*.68,gCV.width,gCV.height*.32);gCT.fillStyle='rgba(255,255,255,.2)';for(let i=0;i<60;i++){gCT.beginPath();gCT.arc(i*37%gCV.width,(i*53)%gCV.height*.5,.8,0,Math.PI*2);gCT.fill()}}
+function plantF(e){
+  if(gN>=10)return;magic();
+  const r=gCV.getBoundingClientRect();
+  gF.push({x:e.clientX-r.left,y:e.clientY-r.top,em:FT[~~(Math.random()*FT.length)],sc:0,tSc:1.4+Math.random()*.5,hearts:[],ht:~~(Math.random()*40),age:0});
+  gN++;document.getElementById('kct').textContent=`🌸 ${gN} / 10 flowers`;
+  burst(e.clientX,e.clientY,25,['#ec4899','#fda4af','#fbbf24','#4ade80'],7);
+  if(gN>=10)setTimeout(()=>{document.getElementById('gwin').classList.add('on');chime();for(let i=0;i<7;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.5,30,PAL,11),i*180)},500);
+}
+function tickG(){gRAF=requestAnimationFrame(tickG);gCT.clearRect(0,0,gCV.width,gCV.height);drawGBG();gF.forEach(f=>{f.age++;if(f.sc<f.tSc)f.sc+=.04;f.ht++;if(f.ht>55){f.ht=0;f.hearts.push({x:f.x,y:f.y-18,vy:-.8-Math.random(),vx:(Math.random()-.5)*.8,life:1,em:Math.random()<.5?'❤️':'💛'})}f.hearts=f.hearts.filter(h=>{h.y+=h.vy;h.x+=h.vx;h.life-=.014;if(h.life<=0)return false;gCT.globalAlpha=h.life;gCT.font='1rem serif';gCT.fillText(h.em,h.x-8,h.y);gCT.globalAlpha=1;return true});gCT.save();gCT.translate(f.x,f.y);gCT.scale(f.sc,f.sc);gCT.font='1.9rem serif';gCT.textAlign='center';gCT.textBaseline='middle';gCT.fillText(f.em,0,0);gCT.restore()})}
+function resetGarden(){document.getElementById('gwin').classList.remove('on');gF=[];gN=0;document.getElementById('kct').textContent='🌸 0 / 10 flowers';chime()}
+
+// ── CRAZY ZONE ──
+let chaos=0,balls=[],discoEl=null,flipped=false;
+const CZ=['🤪','😜','🤣','💥','🌈','🎉','🦄','🚀','⚡','🎊','👻','🤖','🦁','🐉','🎸','🌮','🍕','💎'];
+function megaChaos(e){crazy_snd();chaos+=5;document.getElementById('cc2').textContent=chaos;burst(e.clientX,e.clientY,70,PAL,14);doShake();doEmojis(e);doBalls();if(Math.random()>.5)doDisco();if(Math.random()>.7)doRainbowWords(e)}
+function doShake(){document.body.classList.remove('shaking');void document.body.offsetWidth;document.body.classList.add('shaking');document.body.addEventListener('animationend',()=>document.body.classList.remove('shaking'),{once:true});whoosh();chaos++;document.getElementById('cc2').textContent=chaos}
+function doBalls(){for(let i=0;i<5;i++){const b=document.createElement('div');b.className='ball';b.textContent=CZ[~~(Math.random()*CZ.length)];b.style.left=(5+Math.random()*85)+'vw';b.style.top=(15+Math.random()*55)+'vh';b.style.setProperty('--bx',(Math.random()-.5)*80+'px');b.style.setProperty('--by',(Math.random()-.5)*60+'px');b.style.animationDuration=(.5+Math.random()*.7)+'s';document.body.appendChild(b);balls.push(b);setTimeout(()=>{b.remove();balls=balls.filter(x=>x!==b)},3500+Math.random()*2000)}tone(200,'square',.2,.22);chaos++;document.getElementById('cc2').textContent=chaos}
+function doEmojis(e){const cx=e?e.clientX:innerWidth/2,cy=e?e.clientY:innerHeight/2;for(let i=0;i<10;i++){const el=document.createElement('div');el.className='fly';el.textContent=CZ[~~(Math.random()*CZ.length)];el.style.left=(cx-15+(Math.random()-.5)*140)+'px';el.style.top=cy+'px';el.style.animationDuration=(1+Math.random()*.8)+'s';el.style.animationDelay=(Math.random()*.25)+'s';document.body.appendChild(el);el.addEventListener('animationend',()=>el.remove())}chaos++;document.getElementById('cc2').textContent=chaos}
+function doDisco(){if(discoEl){discoEl.remove();discoEl=null;return}discoEl=document.createElement('div');discoEl.className='dsc';document.body.appendChild(discoEl);setTimeout(()=>{if(discoEl){discoEl.remove();discoEl=null}},4000);tone(400,'square',.12,.12);chaos++;document.getElementById('cc2').textContent=chaos}
+function doGiant(e){const btn=document.querySelector('.cmb');const opts=[{s:'clamp(1rem,3vw,1.6rem)',t:'tiny tiny chaos 🤏'},{s:'clamp(3rem,8vw,5rem)',t:'🔥 MEGA MEGA CHAOS!! 🔥'},{s:'clamp(4rem,10vw,7rem)',t:'⚡ ULTRA CHAOS!!! ⚡'},{s:'clamp(1.5rem,5vw,2.3rem)',t:'💥 UNLEASH THE CHAOS!! 💥'}];const o=opts[~~(Math.random()*opts.length)];btn.style.fontSize=o.s;btn.textContent=o.t;burst(e?e.clientX:innerWidth/2,e?e.clientY:innerHeight/2,35,PAL,10);chime();chaos++;document.getElementById('cc2').textContent=chaos}
+function doRainbowWords(e){const words=['WOW!','PAARTH!','EPIC!!','CRAZY!!','AMAZING!','YAY!','WHOOAA!!','🌈🌈','💥💥','🎉🎉','SUPER!','INSANE!'];for(let i=0;i<6;i++){const el=document.createElement('div');el.className='rw';el.textContent=words[~~(Math.random()*words.length)];el.style.left=(5+Math.random()*80)+'vw';el.style.top=(10+Math.random()*70)+'vh';el.style.fontSize=(1.5+Math.random()*3)+'rem';el.style.color=PAL[~~(Math.random()*PAL.length)];el.style.animationDelay=(Math.random()*.3)+'s';document.body.appendChild(el);el.addEventListener('animationend',()=>el.remove())}magic();chaos++;document.getElementById('cc2').textContent=chaos}
+function doHeartBlast(e){const x=e?e.clientX:innerWidth/2,y=e?e.clientY:innerHeight/2;burst(x,y,60,['#ff6b9d','#ec4899','#fda4af','#fbbf24','#ff6b35'],12);for(let i=0;i<12;i++){const el=document.createElement('div');el.className='fly';el.textContent=Math.random()<.5?'💖':'💛';el.style.fontSize=(1.5+Math.random()*2)+'rem';el.style.left=(x-10+(Math.random()-.5)*200)+'px';el.style.top=y+'px';el.style.animationDuration=(1+Math.random())+'s';document.body.appendChild(el);el.addEventListener('animationend',()=>el.remove())}magic();chaos++;document.getElementById('cc2').textContent=chaos}
+function doFlip(){flipped=!flipped;document.getElementById('s-crazy').style.transform=flipped?'scaleY(-1)':'scaleY(1)';crazy_snd();chaos++;document.getElementById('cc2').textContent=chaos}
+function leaveCrazy(){balls.forEach(b=>b.remove());balls=[];if(discoEl){discoEl.remove();discoEl=null}flipped=false;document.getElementById('s-crazy').style.transform='none';if(gRAF){cancelAnimationFrame(gRAF);gRAF=null}goHub()}
+
+// ── INIT MAP ──
+const INI={
+  books:()=>{bC=0;bU=[];document.getElementById('bsc').textContent='📖 0 caught';document.getElementById('ba').innerHTML='';if(bInt)clearInterval(bInt);spawnB();spawnB();spawnB();spawnB();bInt=setInterval(()=>{if(document.getElementById('s-books').classList.contains('active'))spawnB()},1100)},
+  art:()=>{if(!pCT)initArt()},
+  jokes:()=>{jI=0;jLv=0;document.getElementById('lf').style.width='0%';document.getElementById('jst').textContent='Hit the button for a joke!';document.getElementById('jpn').classList.remove('on');document.getElementById('jmb').style.display='inline-block';document.getElementById('jmb').textContent='🎤 Tell me a joke!';document.getElementById('jpb').classList.remove('on')},
+  kind:()=>{if(gRAF)cancelAnimationFrame(gRAF);initGarden()},
+  crazy:()=>{chaos=0;document.getElementById('cc2').textContent='0'},
+};
+</script>
+</body>
+</html>
